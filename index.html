@@ -13,258 +13,86 @@
             --accent: #ffffff;
         }
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Courier New', monospace;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
+            line-height: 1.8;
         }
 
-        /* Background Effects */
+        .bg-grid, .scanline { /* mesmos efeitos anteriores */ 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
         .bg-grid {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
             background-size: 60px 60px;
-            z-index: -2;
-            animation: gridMove 40s linear infinite;
+            animation: gridMove 50s linear infinite;
         }
-
         .scanline {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            height: 100%;
             background: linear-gradient(transparent 50%, rgba(255,255,255,0.08) 50%);
             background-size: 100% 6px;
-            pointer-events: none;
-            animation: scan 6s linear infinite;
-            z-index: -1;
-            opacity: 0.4;
+            animation: scan 8s linear infinite;
+            opacity: 0.35;
         }
 
-        @keyframes gridMove {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 300px; }
-        }
+        @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 400px; } }
+        @keyframes scan { 0% { background-position: 0 0; } 100% { background-position: 0 800px; } }
 
-        @keyframes scan {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 600px; }
-        }
-
-        /* Glitch Effect */
-        .glitch {
-            position: relative;
-            animation: glitch-text 3s infinite;
-        }
-
+        .glitch { animation: glitch-text 4s infinite; }
         @keyframes glitch-text {
-            0% { transform: translate(0); }
-            20% { transform: translate(-3px, 3px); }
-            40% { transform: translate(-3px, -3px); }
-            60% { transform: translate(3px, 3px); }
-            80% { transform: translate(3px, -3px); }
-            100% { transform: translate(0); }
+            0%,100% { transform: translate(0); }
+            20% { transform: translate(-4px, 4px); }
+            40% { transform: translate(-4px, -4px); }
+            60% { transform: translate(4px, 4px); }
         }
 
-        header {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-        }
+        header { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .hero-content h1 { font-size: 6.8rem; letter-spacing: 15px; text-transform: uppercase; }
+        .subtitle { font-size: 1.8rem; color: #aaa; letter-spacing: 8px; margin-top: 20px; }
 
-        .hero-content h1 {
-            font-size: 6.5rem;
-            letter-spacing: 12px;
-            text-transform: uppercase;
-            font-weight: 900;
-            color: white;
-            text-shadow: 0 0 40px rgba(255,255,255,0.3);
-        }
+        section { padding: 130px 10%; max-width: 1300px; margin: 0 auto; }
+        .section-title { font-size: 3.4rem; text-align: center; margin-bottom: 90px; letter-spacing: 6px; text-transform: uppercase; }
 
-        .subtitle {
-            font-size: 1.6rem;
-            letter-spacing: 6px;
-            color: #aaaaaa;
-            margin-top: 20px;
-            opacity: 0;
-            animation: typing 4s steps(40, end) forwards,
-                       blink-caret 0.8s step-end infinite;
-        }
-
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: white; }
-        }
-
-        .nav {
-            position: fixed;
-            top: 40px;
-            right: 50px;
-            z-index: 1000;
-        }
-
-        .nav a {
-            color: var(--light);
-            text-decoration: none;
-            margin-left: 35px;
-            font-size: 1.1rem;
-            transition: 0.4s;
-            position: relative;
-        }
-
-        .nav a:hover {
-            color: white;
-        }
-
-        .nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: white;
-            transition: 0.4s;
-        }
-
-        .nav a:hover::after {
-            width: 100%;
-        }
-
-        section {
-            padding: 120px 10%;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 3.2rem;
-            text-align: center;
-            margin-bottom: 80px;
-            letter-spacing: 4px;
-            color: white;
-            text-transform: uppercase;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .portrait {
-            border: 3px solid white;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(255,255,255,0.1);
-        }
+        .about-grid, .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 
         .portrait img {
             width: 100%;
-            transition: transform 0.8s ease;
+            border: 3px solid white;
+            transition: 0.8s;
         }
+        .portrait:hover img { transform: scale(1.08); }
 
-        .portrait:hover img {
-            transform: scale(1.12);
-        }
+        .experience { background: #0a0a0a; border: 1px solid #333; padding: 50px; }
+        .detail { margin: 25px 0; }
 
-        .experience {
-            background: rgba(20, 20, 20, 0.95);
-            border: 1px solid rgba(255,255,255,0.15);
-            padding: 50px;
-            font-size: 1.1rem;
-        }
-
-        .cp-grid {
+        .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 25px;
         }
-
-        .cp-card {
-            background: #0a0a0a;
-            border: 1px solid #333;
-            padding: 35px 30px;
-            transition: all 0.5s;
-            position: relative;
+        .gallery img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border: 2px solid #222;
+            transition: 0.6s;
+            filter: grayscale(70%);
         }
-
-        .cp-card:hover {
+        .gallery img:hover {
+            filter: grayscale(10%);
             border-color: white;
-            transform: translateY(-15px);
-            box-shadow: 0 30px 50px rgba(255,255,255,0.08);
+            transform: scale(1.03);
         }
 
         .reflection {
             background: #0a0a0a;
             border: 1px solid rgba(255,255,255,0.2);
             padding: 80px;
-            font-size: 1.35rem;
-            line-height: 2;
-            font-style: italic;
-            text-align: justify;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 25px;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            border: 2px solid #222;
-            transition: all 0.6s;
-            filter: grayscale(80%);
-        }
-
-        .gallery img:hover {
-            filter: grayscale(20%);
-            border-color: white;
-            transform: scale(1.04);
-        }
-
-        footer {
-            text-align: center;
-            padding: 80px 20px;
-            border-top: 1px solid #222;
-            color: #666;
-        }
-
-        /* Fade in animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
+            font-size: 1.32rem;
+            line-height: 2.1;
         }
     </style>
 </head>
@@ -272,32 +100,28 @@
     <div class="bg-grid"></div>
     <div class="scanline"></div>
 
-    <nav class="nav">
-        <a href="#about">Sobre</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#competencias">Competências</a>
-        <a href="#reflexao">Reflexão</a>
-        <a href="#galeria">Galeria</a>
+    <nav style="position: fixed; top: 40px; right: 50px; z-index: 1000;">
+        <a href="#about" style="color:#ccc; margin-left:35px; text-decoration:none;">Sobre</a>
+        <a href="#experiencia" style="color:#ccc; margin-left:35px; text-decoration:none;">Experiência</a>
+        <a href="#competencias" style="color:#ccc; margin-left:35px; text-decoration:none;">Competências</a>
+        <a href="#reflexao" style="color:#ccc; margin-left:35px; text-decoration:none;">Reflexão</a>
+        <a href="#galeria" style="color:#ccc; margin-left:35px; text-decoration:none;">Galeria</a>
     </nav>
 
     <header>
         <div class="hero-content">
             <h1 class="glitch">MARCOS REBELO</h1>
             <p class="subtitle">VOID FORGE • CNC OPERATOR</p>
-            <p style="margin-top: 60px; font-size: 1.3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
-                Onde o metal encontra a intenção.<br>
-                Precisão como performance.
-            </p>
         </div>
     </header>
 
-    <section id="about" class="fade-in">
+    <section id="about">
         <h2 class="section-title">Sobre Mim</h2>
         <div class="about-grid">
             <div>
-                <p>Estudante de <strong>Programação e Maquinação CNC</strong> com uma visão artística sobre a indústria. Durante o estágio na SOCEM, transformei matéria bruta em moldes de alta precisão, atravessando desbaste, erosão, acabamento e montagem.</p>
+                <p>Estudante do curso de <strong>Programação e Maquinação CNC</strong>, realizei um estágio de 240 horas na <strong>SOCEM</strong> (Grupo Global Mold Network Solutions) entre 20 de Outubro e 02 de Dezembro de 2025.</p>
                 <br>
-                <p>Para mim, cada peça usinada é um ato performativo — um diálogo entre homem, máquina e material.</p>
+                <p>Trabalhei em todas as fases de produção de moldes de injeção: Desbaste, Erosão (por fio e penetração), Acabamento e Montagem de Moldes na Bancada.</p>
             </div>
             <div class="portrait">
                 <img src="https://via.placeholder.com/700x800/111/ddd?text=MARCOS+REBELO" alt="Marcos Rebelo">
@@ -305,79 +129,61 @@
         </div>
     </section>
 
-    <section id="experiencia" style="background: #050505;">
-        <h2 class="section-title">Experiência — SOCEM</h2>
-        <div class="experience fade-in">
-            <strong>Período:</strong> 20/10/2025 — 02/12/2025 (240 horas)<br><br>
-            Rotação intensiva por todas as áreas de produção de moldes de injeção. Participação ativa em projetos reais, incluindo integração de robótica e montagem complexa de moldes.
+    <section id="experiencia" style="background:#050505;">
+        <h2 class="section-title">Experiência na SOCEM</h2>
+        <div class="experience">
+            <strong>Período:</strong> 20/10/2025 – 02/12/2025 (240 horas)<br><br>
+            
+            <div class="detail"><strong>Área de Desbaste:</strong> Maquinação CNC em fresadoras Heidenhain, preparação de ferramentas, verificação dimensional com paquímetro e micrômetro, otimização de programas CAM.</div>
+            
+            <div class="detail"><strong>Área de Erosão:</strong> Eletroerosão por penetração e por fio, troca de líquido dielétrico, trabalho com elétrodos de grafite, monitorização de parâmetros (corrente, gap).</div>
+            
+            <div class="detail"><strong>Área de Acabamento:</strong> Programação autónoma CNC, controlo de qualidade final, ajustagem manual com lixas de diamante e limas de precisão.</div>
+            
+            <div class="detail"><strong>Bancada de Montagem:</strong> Montagem completa de moldes, ajustagem de insertos (fitting), testes na prensa, aplicação de tintas de prova e verificação de "luz a justas".</div>
+            
+            <div class="detail"><strong>Outros:</strong> Integração de braço robótico, manutenção de máquinas, organização industrial e participação em gravação promocional da empresa.</div>
         </div>
     </section>
 
     <section id="competencias">
         <h2 class="section-title">Competências Desenvolvidas</h2>
-        <div class="cp-grid">
-            <div class="cp-card fade-in"><strong>CP01</strong> — Ajustagem fina de insertos e fitting perfeito</div>
-            <div class="cp-card fade-in"><strong>CP03</strong> — Medição de alta precisão (relógio comparador, micrômetros, calibres)</div>
-            <div class="cp-card fade-in"><strong>CP06</strong> — Organização e manutenção industrial</div>
-            <div class="cp-card fade-in"><strong>CP07</strong> — Maquinação autónoma CNC</div>
-            <div class="cp-card fade-in"><strong>CP08/09</strong> — Interpretação de desenhos técnicos 2D/3D</div>
-            <div class="cp-card fade-in"><strong>CP10</strong> — Programação e otimização CAM</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:30px;">
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP01 — Ajustagem fina de insertos e coesão perfeita de moldes</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP03 — Medição avançada e controlo dimensional com instrumentos de precisão</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP04 — Técnicas manuais de acabamento e retificação</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP06 — Organização, manutenção e trabalho autónomo em várias áreas</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP07 — Maquinação CNC autónoma e ajuste de parâmetros</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP08/CP09 — Leitura e interpretação de desenhos técnicos 2D/3D</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP10 — Revisão e otimização de programas CAM</div>
+            <div style="background:#0a0a0a; padding:35px; border:1px solid #333;">CP11 — Trabalho com grafite e elétrodos de erosão</div>
         </div>
     </section>
 
-    <section id="reflexao" class="reflection fade-in">
+    <section id="reflexao" class="reflection">
         <h2 class="section-title">Reflexão</h2>
-        <p>
-            O ruído constante das máquinas não é barulho — é ritmo. Cada trajectória de ferramenta, cada faísca da erosão, cada ajuste manual na bancada faz parte de uma performance maior. 
-            Aprendi que a precisão não é apenas técnica: é uma forma de arte industrial. Entre o frio do aço e o calor da intenção humana, encontrei o meu espaço.
-        </p>
+        <p>O estágio na SOCEM foi muito mais do que uma formação técnica. Foi uma verdadeira performance industrial. Aprendi que cada peça começa como um bloco bruto e, através de uma sequência rigorosa de desbaste, erosão, acabamento e montagem, se transforma num molde capaz de produzir milhares de peças com precisão cirúrgica.</p>
         <br>
-        <p style="text-align: right; font-size: 1.1rem; color: #aaa;">
-            — Marcos Rebelo, Dezembro 2025
-        </p>
+        <p>O ruído das máquinas, o cheiro do óleo, o brilho do aço polido e a tensão no momento do teste na prensa criaram uma experiência profundamente sensorial. A ajustagem manual dos insertos, onde cada milímetro conta, ensinou-me paciência, precisão e responsabilidade.</p>
+        <br>
+        <p style="text-align:right; color:#aaa;">— Marcos Rebelo, Dezembro 2025</p>
     </section>
 
     <section id="galeria">
-        <h2 class="section-title">Fragmentos da Performance</h2>
+        <h2 class="section-title">Galeria — Fragmentos do Processo</h2>
         <div class="gallery">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=DESBASTE+CNC" alt="Desbaste">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=EROSÃO+POR+FIO" alt="Erosão">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=MONTAGEM+DE+MOLDES" alt="Montagem">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=BRAÇO+ROBÓTICO" alt="Robótica">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=ACABAMENTO+FINAL" alt="Acabamento">
-            <img src="https://via.placeholder.com/800x500/111/ddd?text=PRECISÃO+INDUSTRIAL" alt="Detalhe">
+            <img src="https://images.unsplash.com/photo-1581092580490-4e0b2c4e0c2e" alt="CNC Fresadora">
+            <img src="https://images.unsplash.com/photo-1581092160607-4c5a8b5c5f2e" alt="Erosão">
+            <img src="https://images.unsplash.com/photo-1581093450021-4b5c9d9e9d5e" alt="Montagem de Moldes">
+            <img src="https://images.unsplash.com/photo-1581092160607-4c5a8b5c5f2e" alt="Braço Robótico">
+            <img src="https://images.unsplash.com/photo-1581093450021-4b5c9d9e9d5e" alt="Acabamento Final">
+            <img src="https://images.unsplash.com/photo-1581092580490-4e0b2c4e0c2e" alt="Detalhe de Precisão">
         </div>
     </section>
 
-    <footer>
+    <footer style="text-align:center; padding:100px 20px; border-top:1px solid #222;">
         <p>&copy; 2026 MARCOS REBELO — VOID FORGE</p>
-        <p style="margin-top: 15px;">
-            <i class="fab fa-linkedin"></i> &nbsp; 
-            <i class="fab fa-instagram"></i> &nbsp;
-            marcos.rebelo.cnc@proton.me
-        </p>
+        <p style="margin-top:20px;">marcos.rebelo.cnc@proton.me</p>
     </footer>
-
-    <script>
-        // Fade-in on scroll
-        const faders = document.querySelectorAll('.fade-in');
-        
-        const appearOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const appearOnScroll = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-    </script>
 </body>
 </html>
